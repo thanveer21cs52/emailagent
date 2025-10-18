@@ -7,6 +7,13 @@ dotenv.config();
 const app = express();
 const port = process.env.PORT || 4000;
 const sql = neon(process.env.DATABASE_URL);
+app.use(
+  cors({
+    origin: ["https://emailagentpractice.netlify.app"], // your deployed frontend
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
 app.use(express.json());
 
 // ✅ Health check route
